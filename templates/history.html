@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS-X | SCAN HISTORY</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="top-right">
+                    <button class="theme-toggle" title="Toggle Theme"><i class="fas fa-sun"></i></button>
+                </div>
+                <div class="sidebar-logo"><i class="fas fa-shield-virus"></i></div>
+                <div class="sidebar-title">SPS-X Analyzer</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item"><i class="fas fa-search"></i> New Scan</a>
+                <a href="/results" class="nav-item"><i class="fas fa-chart-pie"></i> Last Report</a>
+                <a href="/history" class="nav-item active"><i class="fas fa-history"></i> History</a>
+                <a href="/vulnerabilities" class="nav-item"><i class="fas fa-shield-alt"></i> Vulnerabilities</a>
+                <a href="/settings" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer" style="padding: 24px; font-size: 0.7rem; color: var(--text-dim);">
+                VERSION: 2.1.0-STABLE
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-left">
+                    <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-secondary);">DASHBOARD / LOGS</span>
+                    <span style="margin: 0 8px; color: var(--text-dim);">/</span>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--accent-blue);">PERSISTENT ACTIVITY LOGS</span>
+                </div>
+                <div class="top-right">
+                    <button class="theme-toggle" title="Toggle Theme"><i class="fas fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="content-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">ARCHIVED SCAN ACTIVITIES</h2>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary);">HISTORICAL RECORDS OF PREVIOUS ANALYTICS</span>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TIMESTAMP</th>
+                                    <th>TARGET IP</th>
+                                    <th>DETECTED OS</th>
+                                    <th>OPEN PORTS</th>
+                                    <th>THREAT SCORE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if history_data %}
+                                    {% for entry in history_data %}
+                                    <tr>
+                                        <td style="font-size: 0.85rem; color: var(--text-secondary);">{{ entry.timestamp }}</td>
+                                        <td style="font-weight: 600;">{{ entry.target_ip }}</td>
+                                        <td>{{ entry.os }}</td>
+                                        <td style="font-weight: 600; color: var(--accent-blue);">{{ entry.ports_count }}</td>
+                                        <td>
+                                            <span class="pbadge {% if entry.score > 80 %}pbadge-low{% elif entry.score > 50 %}pbadge-medium{% else %}pbadge-high{% endif %}">
+                                                {{ entry.score }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span style="font-size: 0.75rem; color: var(--accent-green);"><i class="fas fa-check-circle"></i> ARCHIVED</span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--text-dim); padding: 100px 0;">
+                                            [ NO HISTORICAL DATA FOUND. EXECUTE A SCAN TO BEGIN LOGGING. ]
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="border-left: 4px solid var(--accent-blue);">
+                    <div class="card-header">
+                        <h2 class="card-title">DATA RETENTION POLICY</h2>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                        Scan history is stored locally in `scan_history.json`. This provides an offline audit trail of all security tests conducted through the SPS-X interface. 
+                        To clear this history, you can manually delete the JSON file from the application root.
+                    </p>
+                </div>
+            </div>
+
+            <footer>
+                SPS-X PROFESSIONAL | SECURE LOG STORAGE | &copy; 2026
+            </footer>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

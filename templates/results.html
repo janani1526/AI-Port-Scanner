@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS-X | SECURITY ANALYSIS REPORT</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"><i class="fas fa-shield-virus"></i></div>
+                <div class="sidebar-title">SPS-X Analyzer</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item"><i class="fas fa-search"></i> New Scan</a>
+                <a href="/results" class="nav-item active"><i class="fas fa-chart-pie"></i> Analysis Report</a>
+                <a href="/history" class="nav-item"><i class="fas fa-history"></i> History</a>
+                <a href="/vulnerabilities" class="nav-item"><i class="fas fa-shield-alt"></i> Vulnerabilities</a>
+                <a href="/settings" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer" style="padding: 24px; font-size: 0.7rem; color: var(--text-dim);">
+                VERSION: 2.1.0-STABLE
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-left">
+                    <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-secondary);">DASHBOARD / REPORT</span>
+                    <span style="margin: 0 8px; color: var(--text-dim);">/</span>
+                    <span style="font-size: 0.8rem; font-weight: 600; color: var(--accent-blue);">ID: <span id="targetDisplay">...</span></span>
+                </div>
+                <div class="top-right">
+                    <button class="theme-toggle" title="Toggle Theme" style="margin-right: 15px;"><i class="fas fa-sun"></i></button>
+                    <button id="downloadBtn" class="btn-primary" style="background-color: var(--accent-blue-dim); color: var(--accent-blue); padding: 5px 15px; font-size: 0.8rem;">
+                        <i class="fas fa-download"></i> EXPORT FILE (.PDF)
+                    </button>
+                    <button id="newScanBtn" class="btn-primary" style="margin-left: 10px; padding: 5px 15px; font-size: 0.8rem;">
+                        <i class="fas fa-plus"></i> NEW SCAN
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-container">
+                <div class="stats-container">
+                    <div class="stats-card">
+                        <div class="stats-label">THREAT SCORE</div>
+                        <div class="score-container" style="display: flex; align-items: center; gap: 15px;">
+                            <div class="score-ring" style="width: 60px; height: 60px; font-size: 1.2rem; border-width: 5px; margin: 0; box-shadow: none;">
+                                <span id="scoreValue">0</span>
+                            </div>
+                            <span id="scoreText" style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">SECURITY LEVEL</span>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-label">SYSTEM OS</div>
+                        <div class="stats-value" id="osResult">...</div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-label">OPEN PORTS</div>
+                        <div class="stats-value" id="totalOpen">0</div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-label">GEOLOCATION</div>
+                        <div id="geoInfo" style="font-size: 0.9rem; font-weight: 500; padding: 5px 0;">...</div>
+                        <div id="ispInfo" style="font-size: 0.75rem; color: var(--text-secondary);">...</div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">THREAT ANALYSIS DISTRIBUTION</h2>
+                        </div>
+                        <div style="height: 250px; display: flex; justify-content: center; align-items: center;">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card" id="aiInsights">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-brain"></i> AI ANALYTICS ADVISORY</h2>
+                        </div>
+                        <div id="insightsContent">
+                            <div class="insight-item">[ PROCESSING ENGINE RESULTS... ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">DETAILED AUDIT LOGS</h2>
+                        <span style="font-size: 0.75rem; padding: 4px 10px; background-color: var(--bg-overlay); border-radius: 4px; color: var(--text-secondary);">CONFIDENTIAL REPORT</span>
+                    </div>
+                    
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PORT/ID</th>
+                                    <th>PROTOCOL</th>
+                                    <th>THREAT STATE</th>
+                                    <th>MITIGATION RECOMMENDATION</th>
+                                    <th>INVESTIGATE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                SPS-X PROFESSIONAL | AUTOMATED THREAT INTELLIGENCE SYSTEM | &copy; 2026
+            </footer>
+        </main>
+    </div>
+
+    <!-- Specialized JS for Results Page -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/get_last_result');
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    populateResults(data);
+                } else {
+                    window.location.href = '/';
+                }
+            } catch (e) {
+                console.error("Report Load Error:", e);
+            }
+
+            document.getElementById('newScanBtn').onclick = () => window.location.href = '/';
+            document.getElementById('downloadBtn').onclick = () => window.location.href = '/download_report';
+        });
+
+        function populateResults(data) {
+            try {
+                document.getElementById('targetDisplay').innerText = data.ip;
+                document.getElementById('osResult').innerText = data.os;
+                const openCount = data.results.length;
+                document.getElementById('totalOpen').innerText = openCount;
+                
+                if (data.ip_info) {
+                    document.getElementById('geoInfo').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${data.ip_info.city}, ${data.ip_info.country}`;
+                    document.getElementById('ispInfo').innerHTML = `<i class="fas fa-network-wired"></i> ${data.ip_info.isp}`;
+                }
+
+                const scoreValue = document.getElementById('scoreValue');
+                const scoreRing = document.getElementById('scoreRing');
+                const finalScore = data.score || 0;
+                scoreValue.innerText = finalScore;
+                
+                if (scoreRing) {
+                    if (finalScore > 80) { 
+                        scoreRing.style.borderColor = '#3fb950'; scoreRing.style.color = '#3fb950'; 
+                        document.getElementById('scoreText').innerText = "SECURE";
+                    } else if (finalScore > 50) { 
+                        scoreRing.style.borderColor = '#d29922'; scoreRing.style.color = '#d29922'; 
+                        document.getElementById('scoreText').innerText = "MODERATE RISK";
+                    } else { 
+                        scoreRing.style.borderColor = '#f85149'; scoreRing.style.color = '#f85149'; 
+                        document.getElementById('scoreText').innerText = "CRITICAL RISK";
+                    }
+                }
+
+                const resultsTable = document.getElementById('resultsTable');
+                resultsTable.innerHTML = '';
+                let counts = {High: 0, Medium: 0, Low: 0};
+
+                if (openCount === 0) {
+                    resultsTable.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 80px 0;">[ NO OPEN PORTS DETECTED IN TARGET RANGE ]</td></tr>';
+                } else {
+                    data.results.forEach(res => {
+                        const row = document.createElement('tr');
+                        const riskLevel = res.risk_level || 'Unknown';
+                        const riskClass = `pbadge-` + riskLevel.toLowerCase();
+                        if (counts[riskLevel] !== undefined) counts[riskLevel]++;
+
+                        row.innerHTML = `
+                            <td style="font-weight: 600;">PORT ${res.port}</td>
+                            <td style="color: var(--text-secondary);">${res.service || 'Unknown'}</td>
+                            <td><span class="pbadge ${riskClass}">${riskLevel.toUpperCase()}</span></td>
+                            <td>
+                                <div style="font-weight: 500;">${res.mitigation || 'No recommendation available.'}</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">${res.description || ''}</div>
+                            </td>
+                            <td>
+                                <a href="${res.cve_link}" target="_blank" style="text-decoration: none; color: var(--accent-blue); font-size: 0.8rem; font-weight: 600;">
+                                    <i class="fas fa-external-link-alt"></i> CVE DATABASE
+                                </a>
+                            </td>
+                        `;
+                        resultsTable.appendChild(row);
+                    });
+                }
+
+                // Insights
+                const insightsContent = document.getElementById('insightsContent');
+                let insights = [];
+                if (counts.High > 0) insights.push(`<div class="insight-item" style="border-left: 3px solid var(--accent-red); padding-left: 15px; margin-bottom: 12px; font-size: 0.85rem;">CRITICAL: ${counts.High} high-risk ports detected. IMMEDIATE MITIGATION STRATEGY RECOMMENDED.</div>`);
+                if (openCount === 0) insights.push(`<div class="insight-item" style="border-left: 3px solid var(--accent-green); padding-left: 15px; margin-bottom: 12px; font-size: 0.85rem;">SECURE: SCAN RANGE IS SECURE. NO PUBLIC PORTS EXPOSED.</div>`);
+                insights.push(`<div class="insight-item" style="border-left: 3px solid var(--accent-blue); padding-left: 15px; margin-bottom: 12px; font-size: 0.85rem;">SYSTEM ADVISORY: REGULAR SCANNING TASKS SHOULD BE SCHEDULED AS PART OF ROUTINE SECURITY AUDITS.</div>`);
+                insightsContent.innerHTML = insights.join('');
+
+                // Chart
+                const ctx = document.getElementById('riskChart').getContext('2d');
+                const chartData = (counts.High === 0 && counts.Medium === 0 && counts.Low === 0) ? [0, 0, 1] : [counts.High, counts.Medium, counts.Low];
+                if (window.Chart) {
+                    new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['HIGH', 'MEDIUM', 'LOW'],
+                            datasets: [{ 
+                                data: chartData, 
+                                backgroundColor: ['#f85149', '#d29922', '#3fb950'],
+                                borderColor: '#161b22',
+                                borderWidth: 4
+                            }]
+                        },
+                        options: { 
+                            responsive: true, 
+                            maintainAspectRatio: false,
+                            cutout: '80%', 
+                            plugins: { 
+                                legend: { position: 'bottom', labels: { color: '#8b949e', font: { family: 'Inter', size: 10 } } } 
+                            } 
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error("Population Error:", err);
+            }
+        }
+    </script>
+</body>
+</html>

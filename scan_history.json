@@ -1,0 +1,135 @@
+[
+    {
+        "timestamp": "2026-04-03 13:47:56",
+        "target_ip": "10.70.8.227",
+        "os": "Windows",
+        "ports_count": 4,
+        "score": 66
+    },
+    {
+        "timestamp": "2026-04-03 07:41:46",
+        "target_ip": "10.253.95.227",
+        "os": "Windows",
+        "ports_count": 2,
+        "score": 70
+    },
+    {
+        "timestamp": "2026-04-03 07:33:01",
+        "target_ip": "10.253.95.227",
+        "os": "Windows",
+        "ports_count": 4,
+        "score": 66
+    },
+    {
+        "timestamp": "2026-04-03 07:30:10",
+        "target_ip": "10.253.95.227",
+        "os": "Windows",
+        "ports_count": 3,
+        "score": 68
+    },
+    {
+        "timestamp": "2026-04-03 07:19:18",
+        "target_ip": "10.254.36.245",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-31 14:58:46",
+        "target_ip": "127.0.0.1",
+        "os": "Windows",
+        "ports_count": 2,
+        "score": 70
+    },
+    {
+        "timestamp": "2026-03-31 14:58:04",
+        "target_ip": "192.168.1.1",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-31 14:57:28",
+        "target_ip": "192.168.1.1",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-31 14:56:45",
+        "target_ip": "152.1.0.25",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-31 14:55:43",
+        "target_ip": "10.253.95.227",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-31 14:00:41",
+        "target_ip": "127.0.0.1",
+        "os": "Windows",
+        "ports_count": 2,
+        "score": 70
+    },
+    {
+        "timestamp": "2026-03-31 13:59:36",
+        "target_ip": "10.253.95.227",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-31 12:06:48",
+        "target_ip": "127.0.0.2",
+        "os": "Windows",
+        "ports_count": 2,
+        "score": 70
+    },
+    {
+        "timestamp": "2026-03-31 12:06:12",
+        "target_ip": "152.1.0.25",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-31 12:05:08",
+        "target_ip": "10.253.95.227",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-29 16:29:25",
+        "target_ip": "152.1.0.25",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-29 16:19:24",
+        "target_ip": "192.168.1.1",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    },
+    {
+        "timestamp": "2026-03-29 16:12:21",
+        "target_ip": "10.253.95.227",
+        "os": "Windows",
+        "ports_count": 3,
+        "score": 68
+    },
+    {
+        "timestamp": "2026-03-29 16:10:38",
+        "target_ip": "192.168.5.1",
+        "os": "Stealth Mode / Firewall Active",
+        "ports_count": 0,
+        "score": 100
+    }
+]

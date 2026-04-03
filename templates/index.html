@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS-X | Security Analysis Center</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo-container">
+                <img src="/static/images/logo.png" alt="SPS-X Logo" class="splash-logo">
+            </div>
+            <h1 class="splash-title">SPS-X ANALYZE</h1>
+            <p class="splash-subtitle">AI-POWERED SECURITY PLATFORM</p>
+            <div class="splash-loader">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"><i class="fas fa-shield-virus"></i></div>
+                <div class="sidebar-title">SPS-X Analyze</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item active"><i class="fas fa-search"></i> New Scan</a>
+                <a href="/results" class="nav-item"><i class="fas fa-chart-pie"></i> Last Report</a>
+                <a href="/history" class="nav-item"><i class="fas fa-history"></i> History</a>
+                <a href="/vulnerabilities" class="nav-item"><i class="fas fa-shield-alt"></i> Vulnerabilities</a>
+                <a href="/settings" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer" style="padding: 24px; font-size: 0.7rem; color: var(--text-dim);">
+                VERSION: 2.1.0-STABLE
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-left">
+                    <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-secondary);">DASHBOARD / SCANNER</span>
+                </div>
+                <div class="top-right">
+                    <button class="theme-toggle" title="Toggle Theme"><i class="fas fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="content-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-fingerprint"></i> INITIATE SECURITY SCAN</h2>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary);">SELECT TARGET CONFIGURATION</span>
+                    </div>
+                    
+                    <section class="form-grid">
+                        <div class="form-group">
+                            <label for="targetIP">TARGET IP OR HOSTNAME</label>
+                            <input type="text" id="targetIP" placeholder="127.0.0.1 or domain.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="scanType">SCAN DEPTH PROTOCOL</label>
+                            <select id="scanType">
+                                <option value="quick">QUICK (PRIORITY PORTS)</option>
+                                <option value="deep">DEEP (FULL RANGE ANALYSIS)</option>
+                            </select>
+                        </div>
+                        <button id="scanBtn" class="btn-primary">
+                            <i class="fas fa-play"></i> EXECUTE SCAN
+                        </button>
+                    </section>
+
+                    <div id="portRangeGroup" class="hidden mt-4 pt-4 border-top" style="border-top: 1px solid var(--border-subtle);">
+                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                            <div class="form-group">
+                                <label for="startPort">START PORT</label>
+                                <input type="number" id="startPort" value="1" min="1" max="65535">
+                            </div>
+                            <div class="form-group">
+                                <label for="endPort">END PORT</label>
+                                <input type="number" id="endPort" value="1024" min="1" max="65535">
+                            </div>
+                         </div>
+                    </div>
+                </div>
+
+                <div id="loading" class="card hidden" style="border-left: 4px solid var(--accent-blue);">
+                    <div class="card-header">
+                        <div class="loader-container">
+                            <div class="dot-pulse"></div>
+                            <h2 class="card-title"> SCANNING: <span id="currentScanningIP" style="color: var(--accent-blue);">UNSET</span></h2>
+                        </div>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary);">REAL-TIME LOG CONSOLE</span>
+                    </div>
+                    
+                    <div class="terminal-panel">
+                        <div id="feedList" class="feed-content">
+                            <div class="log-entry"><span class="log-time">[ WAIT ]</span> <span class="log-status">IDLE</span> - LISTENING FOR NETWORK EVENTS...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">SECURITY ADVISORY</h2>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                        This automated system identifies open services and predicts potential vulnerabilities using AI models. 
+                        Always ensure you have authorization before scanning external networks.
+                    </p>
+                </div>
+            </div>
+
+            <footer>
+                &copy; 2026 AI-BASED SMART PORT SCANNER (SPS-X) | PROFESSIONAL ED.
+            </footer>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
